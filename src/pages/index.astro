@@ -6,18 +6,184 @@ import TopCities from '../components/TopCities.astro';
 import StatesList from '../components/StatesList.astro';
 import WhyChooseUs from '../components/WhyChooseUs.astro';
 import Footer from '../components/Footer.astro';
+import { getAllLawyers, getAllStates } from '../utils/lawyers';
 
-const title = "Medical Malpractice Lawyer Near Me - Find Best Attorneys in USA";
-const description = "Find the best medical malpractice lawyers near you in the USA. Expert attorneys with verified credentials and client reviews.";
+const totalLawyers = getAllLawyers().length;
+const totalStates = getAllStates().length;
+
+const title = "Medical Malpractice Lawyers & Attorneys Near Me";
+const description = `Find ${totalLawyers.toLocaleString()} verified medical malpractice lawyers and attorneys across all ${totalStates} states. Compare local ratings, client reviews, and free consultations near you.`;
+
+const faqs = [
+  {
+    question: "What counts as medical malpractice?",
+    answer: "Medical malpractice occurs when a doctor, surgeon, hospital, or healthcare professional violates accepted standards of medical care, causing preventable injury, worsening of a condition, or death. Common examples include misdiagnosis, surgical errors, anesthesia mistakes, prescription dosage errors, and childbirth injuries."
+  },
+  {
+    question: "How long do I have to file a medical malpractice lawsuit?",
+    answer: "Filing deadlines are determined by each state's statute of limitations and typically range between one and three years from the date of injury or discovery. Because complex medical cases require extensive pre-suit investigation and expert reviews, you should consult an attorney licensed in your state as early as possible."
+  },
+  {
+    question: "How much does it cost to hire a medical malpractice lawyer?",
+    answer: "Most medical malpractice attorneys work on a contingency fee agreement. Under this payment model, you pay zero upfront costs or hourly attorney fees. The law firm covers case investigation costs and only collects a predetermined fee percentage if they recover financial compensation through settlement or trial verdict."
+  },
+  {
+    question: "What should I bring to an initial malpractice consultation?",
+    answer: "You should bring all relevant medical charts, diagnostic scan reports, doctor notes, hospital discharge instructions, and billing statements. A written timeline detailing symptoms, appointments, healthcare provider names, and the injury's impact on your daily life will help the attorney evaluate your legal options."
+  },
+  {
+    question: "How do I choose the right medical malpractice attorney?",
+    answer: "Choose an attorney who concentrates specifically on complex medical negligence claims and possesses trial experience in your local jurisdiction. Look for verified client reviews, access to board-certified medical experts, clear communication practices, and a history of successful verdicts or settlements in cases like yours."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
 ---
 
 <BaseLayout title={title} description={description} canonicalPath="/">
   <Header />
   <main>
-    <Hero />
+    <Hero totalLawyers={totalLawyers} totalStates={totalStates} />
+
+    <!-- Directory Intro Section -->
+    <section class="home-intro section">
+      <div class="container">
+        <div class="content-wrapper">
+          <h2>Find Top Medical Malpractice Attorneys Across the United States</h2>
+          <p>
+            Medical Malpractice Lawyer Near Me is an independent nationwide directory connecting patients and families with verified legal representation following medical injury. When healthcare professionals or hospitals fail to meet acceptable standards of care, finding the right legal counsel is an essential first step toward recovery. You can browse licensed practitioners across all 50 states to locate experienced legal advocates in your local community.
+          </p>
+          <p>
+            To locate representation, select your state from the state directory below or browse our popular city listings. Each city page provides verified contact information, office addresses, direct phone numbers, and ratings based on authentic client reviews. This structure allows you to quickly compare local legal options and schedule an initial consultation without unnecessary delays.
+          </p>
+          <p>
+            When evaluating a medical malpractice attorney, focus on courtroom experience, trial readiness, and a proven history with your specific type of injury. Review whether the firm maintains access to qualified medical experts who can evaluate your health records and testify on negligence. Most listed attorneys handle claims on contingency, meaning you pay no upfront legal fees unless they recover compensation for your damages.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <TopCities />
     <StatesList />
+
+    <!-- How Cases Work Section -->
+    <section class="how-cases-work section bg-gray-100" id="how-cases-work">
+      <div class="container">
+        <div class="content-wrapper">
+          <h2>How Medical Malpractice Cases Work</h2>
+          <p>
+            Medical malpractice occurs when a doctor, surgeon, nurse, hospital, or other healthcare provider delivers care that falls below the accepted medical standard, causing injury or wrongful death. Common examples include diagnostic failures, surgical mistakes, medication errors, and childbirth trauma. To establish a valid legal claim, your lawyer must demonstrate that a medical duty existed, that the provider breached that duty, and that this breach directly caused your physical or financial harm.
+          </p>
+          <p>
+            The legal process begins with a comprehensive review of your medical charts and diagnostic records. Malpractice attorneys routinely consult independent medical specialists in the same medical discipline to verify whether standard care protocols were breached. In many jurisdictions, this medical review is a mandatory prerequisite before you can formally file a complaint in civil court.
+          </p>
+          <p>
+            Once the claim is filed, both parties enter discovery to exchange evidence, interview witnesses, and take depositions under oath. Many malpractice claims resolve through structured settlement negotiations or mediation once liability and damages are clearly established. If the healthcare facility or its insurance carrier disputes liability, your attorney presents the case before a judge and jury at trial.
+          </p>
+          <p>
+            Damages in malpractice cases typically cover economic losses, such as past and future medical bills, rehabilitation therapy, and lost income. Non-economic damages may also be awarded to compensate for physical pain, emotional distress, and reduced quality of life. An experienced medical malpractice attorney will evaluate the full long-term financial impact of your injury to pursue fair compensation.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <WhyChooseUs />
+
+    <!-- Homepage FAQ Section -->
+    <section class="home-faq section">
+      <div class="container">
+        <div class="content-wrapper">
+          <h2>Frequently Asked Questions</h2>
+          <div class="faqs-list">
+            {faqs.map((faq, index) => (
+              <details class="faq-item" open={index === 0}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
+
+  <!-- FAQPage Schema -->
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </BaseLayout>
+
+<style>
+  .content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .home-intro h2,
+  .how-cases-work h2,
+  .home-faq h2 {
+    font-size: var(--font-size-3xl, 2rem);
+    font-weight: 800;
+    margin-bottom: var(--spacing-6, 1.5rem);
+    color: var(--color-black, #111827);
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .home-intro p,
+  .how-cases-work p {
+    font-size: var(--font-size-base, 1rem);
+    line-height: 1.75;
+    color: var(--color-gray-700, #374151);
+    margin-bottom: var(--spacing-4, 1rem);
+  }
+
+  .faqs-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4, 1rem);
+    margin-top: var(--spacing-6, 1.5rem);
+  }
+
+  .faq-item {
+    border: 2px solid var(--color-gray-200, #e5e7eb);
+    border-radius: var(--radius-lg, 0.75rem);
+    padding: var(--spacing-4, 1rem) var(--spacing-5, 1.25rem);
+    background-color: var(--color-white, #ffffff);
+    transition: all var(--transition-normal, 0.2s ease);
+  }
+
+  .faq-item[open] {
+    border-color: var(--color-gray-400, #9ca3af);
+    box-shadow: var(--shadow-sm, 0 1px 2px rgba(0,0,0,0.05));
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    font-size: var(--font-size-lg, 1.125rem);
+    color: var(--color-black, #111827);
+    cursor: pointer;
+    list-style-position: inside;
+  }
+
+  .faq-item summary:hover {
+    color: var(--color-primary-dark, #1e3a8a);
+  }
+
+  .faq-item p {
+    margin-top: var(--spacing-3, 0.75rem);
+    font-size: var(--font-size-base, 1rem);
+    line-height: 1.65;
+    color: var(--color-gray-700, #374151);
+  }
+</style>

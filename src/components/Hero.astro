@@ -1,32 +1,38 @@
 ---
 // Hero Section Component
+interface Props {
+  totalLawyers?: number;
+  totalStates?: number;
+}
+
+const { totalLawyers = 8928, totalStates = 50 } = Astro.props;
 ---
 
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="container">
     <div class="hero-content">
-      <h1>Find the Best Medical Malpractice Lawyers Near You</h1>
+      <h1>Medical Malpractice Lawyers Near Me</h1>
       <p class="hero-subtitle">
         Connect with experienced medical malpractice attorneys across the United States. 
-        Get expert legal representation, verified credentials, and free consultations all in one place.
+        Compare verified credentials, client ratings, and legal consultation options in your area.
       </p>
       <div class="hero-buttons">
-        <a href="/find-lawyer" class="btn btn-primary btn-lg">
-          Find a Lawyer
+        <a href="#states-section" class="btn btn-primary btn-lg">
+          Browse by State
           <span class="btn-arrow">→</span>
         </a>
-        <a href="/about" class="btn btn-secondary btn-lg">
-          Learn More
+        <a href="#how-cases-work" class="btn btn-secondary btn-lg">
+          How Cases Work
         </a>
       </div>
       <div class="hero-stats">
         <div class="stat">
-          <span class="stat-number">5,000+</span>
+          <span class="stat-number">{totalLawyers.toLocaleString()}</span>
           <span class="stat-label">Verified Lawyers</span>
         </div>
         <div class="stat">
-          <span class="stat-number">50</span>
+          <span class="stat-number">{totalStates}</span>
           <span class="stat-label">States Covered</span>
         </div>
       </div>
