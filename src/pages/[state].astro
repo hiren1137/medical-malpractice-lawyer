@@ -9,6 +9,7 @@ import {
   getStateStats,
   type LawyerData 
 } from '../utils/lawyers';
+import { getSeoOverride } from '../data/seo-overrides';
 
 // Generate static paths for all states
 export function getStaticPaths() {
@@ -43,9 +44,18 @@ const stateData = {
   description: `Find experienced medical malpractice lawyers in ${stateName}. Our directory features verified attorneys across the state who specialize in medical negligence, hospital malpractice, surgical errors, and misdiagnosis cases.`,
 };
 
-const title = `Best Medical Malpractice Lawyers in ${stateData.name} - Find Expert Attorneys`;
-const description = `Find top-rated medical malpractice lawyers in ${stateData.name}. ${stateData.totalLawyers} verified attorneys with ${stateData.avgRating} average rating.`;
 const canonicalPath = `/${stateData.slug}/`;
+const override = getSeoOverride(canonicalPath);
+
+const title = override?.title || `Best Medical Malpractice Lawyers in ${stateData.name} - Find Expert Attorneys`;
+const description = override?.metaDescription || `Find top-rated medical malpractice lawyers in ${stateData.name}. ${stateData.totalLawyers} verified attorneys with ${stateData.avgRating} average rating.`;
+const h1Text = override?.h1 || `Best Medical Malpractice Lawyers in ${stateData.name}`;
+const heroSubtitle = override?.heroSubtitle || `Find expert medical malpractice attorneys in ${stateData.name}. Connect with verified lawyers who specialize in medical negligence cases.`;
+const introText = override?.introContent || stateData.description;
+
+function getH2(original: string): string {
+  return override?.h2Overrides?.[original] || original;
+}
 ---
 
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
@@ -59,10 +69,9 @@ const canonicalPath = `/${stateData.slug}/`;
           <span class="separator">›</span>
           <span class="current">{stateData.name}</span>
         </nav>
-        <h1>Best Medical Malpractice Lawyers in {stateData.name}</h1>
+        <h1>{h1Text}</h1>
         <p class="state-subtitle">
-          Find expert medical malpractice attorneys in {stateData.name}. 
-          Connect with verified lawyers who specialize in medical negligence cases.
+          {heroSubtitle}
         </p>
         <div class="state-stats">
           <div class="stat-item">
@@ -84,7 +93,7 @@ const canonicalPath = `/${stateData.slug}/`;
     <!-- Popular Cities in State -->
     <section class="cities-section section">
       <div class="container">
-        <h2>Popular Cities in {stateData.name}</h2>
+        <h2>{getH2(`Popular Cities in ${stateData.name}`)}</h2>
         <div class="cities-grid">
           {cities.map((city) => (
             <a href={`/${stateSlug}/${city.city_slug}/`} class="city-card">
@@ -106,7 +115,7 @@ const canonicalPath = `/${stateData.slug}/`;
     <!-- Top Lawyers in State -->
     <section class="lawyers-section section bg-gray-100">
       <div class="container">
-        <h2>Top Medical Malpractice Lawyers in {stateData.name}</h2>
+        <h2>{getH2(`Top Medical Malpractice Lawyers in ${stateData.name}`)}</h2>
         <p class="section-desc">
           Showing top {Math.min(topLawyers.length, 30)} lawyers from {cities.length} cities in {stateData.name}
         </p>
@@ -153,8 +162,8 @@ const canonicalPath = `/${stateData.slug}/`;
     <section class="content-section section">
       <div class="container">
         <div class="content-wrapper">
-          <h2>Finding the Right Medical Malpractice Lawyer in {stateData.name}</h2>
-          <p>{stateData.description}</p>
+          <h2>{getH2(`Finding the Right Medical Malpractice Lawyer in ${stateData.name}`)}</h2>
+          <p>{introText}</p>
           
           <h3>Why Choose Our Listed Lawyers in {stateData.name}?</h3>
           <ul>
@@ -182,9 +191,46 @@ const canonicalPath = `/${stateData.slug}/`;
             statutes of limitations, damage caps, and procedural requirements. It's essential to consult 
             with a qualified attorney who understands {stateData.name}'s unique legal landscape.
           </p>
+
+          {override?.extraSections && override.extraSections.map((sec) => (
+            <div>
+              {sec.level === 'h3' ? <h3>{sec.title}</h3> : <h2>{sec.title}</h2>}
+              {sec.paragraphs && sec.paragraphs.map(p => <p>{p}</p>)}
+              {sec.contentHtml && <div set:html={sec.contentHtml} />}
+            </div>
+          ))}
+
+          {override?.faqs && override.faqs.length > 0 && (
+            <div class="faq-block">
+              <h2>Frequently Asked Questions</h2>
+              <div class="faqs-list">
+                {override.faqs.map((faq, i) => (
+                  <details class="faq-item" open={i === 0}>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
+
+    {override?.faqs && override.faqs.length > 0 && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": override.faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      })} />
+    )}
   </main>
   <Footer />
 </BaseLayout>
