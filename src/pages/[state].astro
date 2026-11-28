@@ -10,6 +10,7 @@ import {
   type LawyerData 
 } from '../utils/lawyers';
 import { getSeoOverride } from '../data/seo-overrides';
+import { isInAttorneyTestGroup, getStateTitle } from '../data/seo-config';
 
 // Generate static paths for all states
 export function getStaticPaths() {
@@ -46,15 +47,29 @@ const stateData = {
 
 const canonicalPath = `/${stateData.slug}/`;
 const override = getSeoOverride(canonicalPath);
+const inTestGroup = isInAttorneyTestGroup(canonicalPath);
 
-const title = override?.title || `Best Medical Malpractice Lawyers in ${stateData.name} - Find Expert Attorneys`;
+const defaultTitle = getStateTitle(stateData.name, inTestGroup);
+const title = override?.title || defaultTitle;
 const description = override?.metaDescription || `Find top-rated medical malpractice lawyers in ${stateData.name}. ${stateData.totalLawyers} verified attorneys with ${stateData.avgRating} average rating.`;
 const h1Text = override?.h1 || `Best Medical Malpractice Lawyers in ${stateData.name}`;
-const heroSubtitle = override?.heroSubtitle || `Find expert medical malpractice attorneys in ${stateData.name}. Connect with verified lawyers who specialize in medical negligence cases.`;
-const introText = override?.introContent || stateData.description;
+const heroSubtitle = override?.heroSubtitle || (inTestGroup 
+  ? `Find expert medical malpractice lawyers and attorneys in ${stateData.name}. Connect with verified legal professionals who specialize in medical negligence cases.`
+  : `Find expert medical malpractice attorneys in ${stateData.name}. Connect with verified lawyers who specialize in medical negligence cases.`);
+const introText = override?.introContent || (inTestGroup
+  ? `Find experienced medical malpractice lawyers and attorneys in ${stateData.name}. Our directory features verified legal professionals across the state who specialize in medical negligence, hospital malpractice, surgical errors, and misdiagnosis cases.`
+  : stateData.description);
 
 function getH2(original: string): string {
-  return override?.h2Overrides?.[original] || original;
+  if (override?.h2Overrides?.[original]) {
+    return override.h2Overrides[original];
+  }
+  if (inTestGroup) {
+    if (original === `Top Medical Malpractice Lawyers in ${stateData.name}`) {
+      return `Top Medical Malpractice Lawyers & Attorneys in ${stateData.name}`;
+    }
+  }
+  return original;
 }
 ---
 

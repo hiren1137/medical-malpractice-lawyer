@@ -8,6 +8,8 @@ import {
   getCityStats,
   type LawyerData 
 } from '../../utils/lawyers';
+import { getSeoOverride } from '../../data/seo-overrides';
+import { isInAttorneyTestGroup, getCityTitle } from '../../data/seo-config';
 
 // Generate static paths for all cities
 export function getStaticPaths() {
@@ -47,16 +49,42 @@ const sortedLawyers = [...lawyers].sort((a, b) => {
 });
 
 const isChicago = stateSlug === 'illinois' && citySlug === 'chicago';
-
-const title = isChicago 
-  ? `Best Chicago Medical Malpractice Lawyers & Attorneys (2026)`
-  : `Medical Malpractice Lawyers in ${cityName}, ${stateName} - Find Expert Attorneys`;
-
-const description = isChicago
-  ? `Compare top-rated medical malpractice lawyers in Chicago, IL. Browse ${stats.totalLawyers} verified attorneys with ${stats.avgRating} average rating and client reviews.`
-  : `Find top-rated medical malpractice lawyers in ${cityName}, ${stateName}. ${stats.totalLawyers} verified attorneys with ${stats.avgRating} average rating. Get help for your medical negligence case.`;
-
 const canonicalPath = `/${stateSlug}/${citySlug}/`;
+const override = getSeoOverride(canonicalPath);
+const inTestGroup = isInAttorneyTestGroup(canonicalPath);
+
+const defaultTitle = isChicago 
+  ? `Best Chicago Medical Malpractice Lawyers & Attorneys (2026)`
+  : getCityTitle(cityName, stateName, stateSlug, inTestGroup);
+
+const title = override?.title || defaultTitle;
+
+const description = override?.metaDescription || (isChicago
+  ? `Compare top-rated medical malpractice lawyers in Chicago, IL. Browse ${stats.totalLawyers} verified attorneys with ${stats.avgRating} average rating and client reviews.`
+  : `Find top-rated medical malpractice lawyers in ${cityName}, ${stateName}. ${stats.totalLawyers} verified attorneys with ${stats.avgRating} average rating. Get help for your medical negligence case.`);
+
+const h1Text = override?.h1 || (isChicago ? 'Chicago Medical Malpractice Lawyers & Attorneys' : `Medical Malpractice Lawyers in ${cityName}, ${stateName}`);
+
+const heroSubtitle = override?.heroSubtitle || (inTestGroup
+  ? `Find experienced medical malpractice lawyers and attorneys in ${cityName}. Our directory features ${stats.totalLawyers} verified legal professionals ready to help with your case.`
+  : (isChicago 
+    ? `Find top-rated medical malpractice attorneys in Chicago, IL. Our directory features ${stats.totalLawyers} verified lawyers ready to help with your case.`
+    : `Find experienced medical malpractice attorneys in ${cityName}. Our directory features ${stats.totalLawyers} verified lawyers ready to help with your case.`
+  ));
+
+const introText = override?.introContent || `If you or a loved one has been injured due to medical negligence in ${cityName}, ${stateName}, it's crucial to find an experienced medical malpractice attorney who can help you navigate the complex legal process and fight for the compensation you deserve.`;
+
+function getCityH2(original: string): string {
+  if (override?.h2Overrides?.[original]) {
+    return override.h2Overrides[original];
+  }
+  if (inTestGroup) {
+    if (original === `All Medical Malpractice Lawyers in ${cityName}`) {
+      return `All Medical Malpractice Lawyers & Attorneys in ${cityName}`;
+    }
+  }
+  return original;
+}
 ---
 
 <BaseLayout title={title} description={description} canonicalPath={canonicalPath}>
@@ -72,12 +100,9 @@ const canonicalPath = `/${stateSlug}/${citySlug}/`;
           <span class="separator">›</span>
           <span class="current">{cityName}</span>
         </nav>
-        <h1>{isChicago ? 'Chicago Medical Malpractice Lawyers & Attorneys' : `Medical Malpractice Lawyers in ${cityName}, ${stateName}`}</h1>
+        <h1>{h1Text}</h1>
         <p class="city-subtitle">
-          {isChicago 
-            ? `Find top-rated medical malpractice attorneys in Chicago, IL. Our directory features ${stats.totalLawyers} verified lawyers ready to help with your case.`
-            : `Find experienced medical malpractice attorneys in ${cityName}. Our directory features ${stats.totalLawyers} verified lawyers ready to help with your case.`
-          }
+          {heroSubtitle}
         </p>
         <div class="city-stats">
           <div class="stat-item">
@@ -95,7 +120,7 @@ const canonicalPath = `/${stateSlug}/${citySlug}/`;
     <!-- Lawyers List -->
     <section class="lawyers-section section">
       <div class="container">
-        <h2>All Medical Malpractice Lawyers in {cityName}</h2>
+        <h2>{getCityH2(`All Medical Malpractice Lawyers in ${cityName}`)}</h2>
         <p class="section-desc">
           Browse {stats.totalLawyers} verified medical malpractice attorneys in {cityName}, {stateName}
         </p>
@@ -153,12 +178,8 @@ const canonicalPath = `/${stateSlug}/${citySlug}/`;
     <section class="content-section section bg-gray-50">
       <div class="container">
         <div class="content-wrapper">
-          <h2>Finding a Medical Malpractice Lawyer in {cityName}</h2>
-          <p>
-            If you or a loved one has been injured due to medical negligence in {cityName}, {stateName}, 
-            it's crucial to find an experienced medical malpractice attorney who can help you navigate 
-            the complex legal process and fight for the compensation you deserve.
-          </p>
+          <h2>{getCityH2(`Finding a Medical Malpractice Lawyer in ${cityName}`)}</h2>
+          <p>{introText}</p>
           
           <h3>What to Look for in a Medical Malpractice Lawyer</h3>
           <ul>
@@ -178,9 +199,46 @@ const canonicalPath = `/${stateSlug}/${citySlug}/`;
             <li>Anesthesia complications</li>
             <li>Emergency room errors</li>
           </ul>
+
+          {override?.extraSections && override.extraSections.map((sec) => (
+            <div>
+              {sec.level === 'h3' ? <h3>{sec.title}</h3> : <h2>{sec.title}</h2>}
+              {sec.paragraphs && sec.paragraphs.map(p => <p>{p}</p>)}
+              {sec.contentHtml && <div set:html={sec.contentHtml} />}
+            </div>
+          ))}
+
+          {override?.faqs && override.faqs.length > 0 && (
+            <div class="faq-block">
+              <h2>Frequently Asked Questions</h2>
+              <div class="faqs-list">
+                {override.faqs.map((faq, i) => (
+                  <details class="faq-item" open={i === 0}>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>
+
+    {override?.faqs && override.faqs.length > 0 && (
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": override.faqs.map(faq => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      })} />
+    )}
   </main>
   <Footer />
 </BaseLayout>

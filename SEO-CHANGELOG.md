@@ -66,3 +66,48 @@ This log tracks all SEO updates made to https://medicalmalpracticelawyernearme.c
 * **How Medical Malpractice Cases Work**: Added a 243-word educational section covering medical negligence standards, records review, pre-suit requirements, discovery, and recoverable economic/non-economic damages.
 * **FAQ Section**: Added 5 comprehensive FAQ items answering common patient queries regarding negligence criteria, statutes of limitations, contingency fee arrangements, and preparation for first consultations.
 * **Structured Data**: Implemented valid JSON-LD `FAQPage` schema on the homepage.
+
+---
+
+## Phase 3: "Attorney" Wording on State and City Templates - Test Group (2026-11-27)
+
+### Target URLs (Test Group Only)
+* https://medicalmalpracticelawyernearme.com/south-carolina/
+* https://medicalmalpracticelawyernearme.com/new-mexico/
+* https://medicalmalpracticelawyernearme.com/new-mexico/albuquerque/
+* https://medicalmalpracticelawyernearme.com/tennessee/
+* https://medicalmalpracticelawyernearme.com/nevada/
+*(Missouri excluded from template rollout as it operates on its dedicated Phase 1 override)*
+
+### Target Queries
+* `medical malpractice attorney`
+* `medical malpractice attorneys`
+* `medical malpractice lawyer`
+* `medical malpractice lawyers`
+
+### Metadata Changes
+* **South Carolina**:
+  * *Old Title*: `Best Medical Malpractice Lawyers in South Carolina - Find Expert Attorneys` (74 chars)
+  * *New Title*: `South Carolina Medical Malpractice Lawyers & Attorneys` (54 chars)
+* **New Mexico**:
+  * *Old Title*: `Best Medical Malpractice Lawyers in New Mexico - Find Expert Attorneys` (70 chars)
+  * *New Title*: `New Mexico Medical Malpractice Lawyers & Attorneys` (50 chars)
+* **Albuquerque, NM**:
+  * *Old Title*: `Medical Malpractice Lawyers in Albuquerque, New Mexico - Find Expert Attorneys` (78 chars)
+  * *New Title*: `Albuquerque, NM Medical Malpractice Lawyers & Attorneys` (55 chars)
+* **Tennessee**:
+  * *Old Title*: `Best Medical Malpractice Lawyers in Tennessee - Find Expert Attorneys` (69 chars)
+  * *New Title*: `Tennessee Medical Malpractice Lawyers & Attorneys` (49 chars)
+* **Nevada**:
+  * *Old Title*: `Best Medical Malpractice Lawyers in Nevada - Find Expert Attorneys` (66 chars)
+  * *New Title*: `Nevada Medical Malpractice Lawyers & Attorneys` (46 chars)
+
+### Template & Heading Changes
+* **H2 Heading (State Template)**: Added "attorney" phrasing:
+  * *Old*: `Top Medical Malpractice Lawyers in {State}`
+  * *New*: `Top Medical Malpractice Lawyers & Attorneys in {State}`
+* **H2 Heading (City Template)**: Added "attorney" phrasing:
+  * *Old*: `All Medical Malpractice Lawyers in {City}`
+  * *New*: `All Medical Malpractice Lawyers & Attorneys in {City}`
+* **Intro Content**: Template subtitle and intro updated to incorporate "lawyers and attorneys" naturally.
+* **Architecture**: Configured `ENABLE_ALL_ATTORNEY_TITLES` in `src/data/seo-config.ts` (defaults to `false`), activating only for the allowlist test group with fallback length truncation logic ensuring all titles stay under 60 characters. Can be toggled site-wide in one line.
