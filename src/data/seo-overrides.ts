@@ -166,6 +166,19 @@ export const seoOverrides: Record<string, PageOverride> = {
         ]
       }
     ]
+  },
+
+  // Phase 6: Short-Query H2s for Tennessee and New Mexico
+  '/tennessee/': {
+    h2Overrides: {
+      'Popular Cities in Tennessee': 'Malpractice Attorneys in Tennessee by City',
+    },
+  },
+
+  '/new-mexico/': {
+    h2Overrides: {
+      'Finding the Right Medical Malpractice Lawyer in New Mexico': 'Find a Malpractice Lawyer Near You in New Mexico',
+    },
   }
 };
 

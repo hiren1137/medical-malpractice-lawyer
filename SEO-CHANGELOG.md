@@ -182,3 +182,27 @@ This log tracks all SEO updates made to https://medicalmalpracticelawyernearme.c
   * Added H2: `Personal Injury and Medical Malpractice Lawyers in Orlando`.
   * Explains the connection between general personal injury and clinical negligence, highlighting Orange County litigation, independent medical expert collaboration, and Florida Chapter 766 pre-suit mandates.
 * **Listing Tags Note**: Scraped listing data does not contain individual practice area arrays (only single `category` field); per requirement, practice area tags were skipped.
+
+---
+
+## Phase 6: Short-Query H2s on Tennessee and New Mexico (2026-11-28)
+
+### Target URLs
+* https://medicalmalpracticelawyernearme.com/tennessee/
+* https://medicalmalpracticelawyernearme.com/new-mexico/
+
+### Target Queries
+* **Tennessee**: `malpractice attorney`, `malpractice lawyer`
+* **New Mexico**: `malpractice lawyer near me`
+
+### Heading Changes
+* **Tennessee (`/tennessee/`)**:
+  * Renamed H2:
+    * *Old*: `Popular Cities in Tennessee`
+    * *New*: `Malpractice Attorneys in Tennessee by City`
+  * Targets short-form "malpractice attorney" queries while preserving all underlying city cards and crawlable links.
+* **New Mexico (`/new-mexico/`)**:
+  * Renamed H2:
+    * *Old*: `Finding the Right Medical Malpractice Lawyer in New Mexico`
+    * *New*: `Find a Malpractice Lawyer Near You in New Mexico`
+  * Targets high-impression short query "malpractice lawyer near me" while keeping all statutory and descriptive content intact.
