@@ -178,7 +178,7 @@ function getH2(original: string): string {
       <div class="container">
         <div class="content-wrapper">
           <h2>{getH2(`Finding the Right Medical Malpractice Lawyer in ${stateData.name}`)}</h2>
-          <p>{introText}</p>
+          {introText.split('\n\n').map(p => <p>{p}</p>)}
           
           <h3>Why Choose Our Listed Lawyers in {stateData.name}?</h3>
           <ul>
@@ -200,15 +200,19 @@ function getH2(original: string): string {
             <li>Nursing home abuse and neglect</li>
           </ul>
           
-          <h3>{stateData.name} Medical Malpractice Laws</h3>
-          <p>
-            Medical malpractice cases in {stateData.name} are subject to specific state laws, including 
-            statutes of limitations, damage caps, and procedural requirements. It's essential to consult 
-            with a qualified attorney who understands {stateData.name}'s unique legal landscape.
-          </p>
+          {!override?.extraSections?.some(s => s.title.includes('Medical Malpractice Laws')) && (
+            <div>
+              <h3>{stateData.name} Medical Malpractice Laws</h3>
+              <p>
+                Medical malpractice cases in {stateData.name} are subject to specific state laws, including 
+                statutes of limitations, damage caps, and procedural requirements. It's essential to consult 
+                with a qualified attorney who understands {stateData.name}'s unique legal landscape.
+              </p>
+            </div>
+          )}
 
           {override?.extraSections && override.extraSections.map((sec) => (
-            <div>
+            <div class="extra-section">
               {sec.level === 'h3' ? <h3>{sec.title}</h3> : <h2>{sec.title}</h2>}
               {sec.paragraphs && sec.paragraphs.map(p => <p>{p}</p>)}
               {sec.contentHtml && <div set:html={sec.contentHtml} />}
@@ -546,6 +550,41 @@ function getH2(original: string): string {
   .content-wrapper li {
     margin-bottom: 0.5rem;
     line-height: 1.6;
+  }
+
+  .extra-section {
+    margin-top: 2rem;
+  }
+  
+  .faq-block {
+    margin-top: 2.5rem;
+  }
+  
+  .faqs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  .faq-item {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    background-color: #ffffff;
+  }
+  
+  .faq-item summary {
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    color: #111827;
+  }
+  
+  .faq-item p {
+    margin-top: 0.75rem;
+    color: #4b5563;
+    line-height: 1.65;
   }
   
   @media (max-width: 1024px) {

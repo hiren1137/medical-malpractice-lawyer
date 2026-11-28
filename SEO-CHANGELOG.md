@@ -111,3 +111,45 @@ This log tracks all SEO updates made to https://medicalmalpracticelawyernearme.c
   * *New*: `All Medical Malpractice Lawyers & Attorneys in {City}`
 * **Intro Content**: Template subtitle and intro updated to incorporate "lawyers and attorneys" naturally.
 * **Architecture**: Configured `ENABLE_ALL_ATTORNEY_TITLES` in `src/data/seo-config.ts` (defaults to `false`), activating only for the allowlist test group with fallback length truncation logic ensuring all titles stay under 60 characters. Can be toggled site-wide in one line.
+
+---
+
+## Phase 4: Local Content for "Near Me" Pages (2026-11-28)
+
+### Target URLs
+* https://medicalmalpracticelawyernearme.com/south-carolina/
+* https://medicalmalpracticelawyernearme.com/new-mexico/albuquerque/
+
+### Target Queries
+* **South Carolina**: `medical malpractice lawyer near me`, `medical malpractice attorney near me`, `malpractice lawyer near me`, `negligence lawyer`, `negligence attorney`, `medical negligence lawyer`
+* **Albuquerque**: `medical malpractice lawyer near me`, `medical malpractice attorney near me`, `malpractice attorney`, `albuquerque malpractice lawyer`
+
+### Content & Section Additions
+
+#### 1. South Carolina (`/south-carolina/`)
+* **Local Intro (179 words)**: Details coverage across 172 verified attorneys in 15 South Carolina cities (Columbia, Charleston, Greenville, Spartanburg, Rock Hill, Myrtle Beach), major regional hospital systems (Prisma Health, MUSC Health, Roper St. Francis), and selection criteria.
+* **H2 Section**: `South Carolina Medical Negligence Lawyers`:
+  * Explains medical negligence in accessible terms.
+  * Provides everyday examples of misdiagnosis/delayed diagnosis, surgical errors, medication mistakes, and birth injuries.
+* **H2 Section**: `South Carolina Medical Malpractice Laws`:
+  * Filing deadline / Statute of Limitations under S.C. Code Ann. § 15-3-545 (3-year statute of limitations, 6-year statute of repose).
+  * Pre-suit filing rules under S.C. Code Ann. § 15-79-125 & § 15-36-100 (Notice of Intent to File Suit and mandatory expert witness affidavit with pre-litigation mediation).
+  * Statutory damage caps under S.C. Code Ann. § 15-32-220 ($350,000 non-economic damages cap per provider, $1.05M total aggregate cap; exceptions for gross negligence/fraud).
+* **FAQ Section & Schema**: 4 state-specific FAQs with valid JSON-LD `FAQPage` schema.
+* **Sources Cited**:
+  * S.C. Code Ann. § 15-3-545: https://www.scstatehouse.gov/code/t15c003.php
+  * S.C. Code Ann. § 15-79-125 & § 15-36-100: https://www.scstatehouse.gov/code/t15c079.php
+  * S.C. Code Ann. § 15-32-220: https://www.scstatehouse.gov/code/t15c032.php
+
+#### 2. Albuquerque, NM (`/new-mexico/albuquerque/`)
+* **Local Intro (179 words)**: Details 13 verified attorneys covering Albuquerque and Bernalillo County, adjacent communities (Rio Rancho, Los Lunas, Santa Fe), and hospital networks (UNM Hospital, Presbyterian Healthcare Services, Lovelace Health System).
+* **H2 Section**: `New Mexico Medical Malpractice Laws`:
+  * Statute of limitations under N.M. Stat. Ann. § 41-5-13 (3-year occurrence rule from date of act for qualified healthcare providers; minors under 6 have until 9th birthday).
+  * Pre-suit panel requirement under N.M. Stat. Ann. § 41-5-14 & § 41-5-15 (mandatory review by New Mexico Medical Review Commission before court filing).
+  * Statutory recovery caps under N.M. Stat. Ann. § 41-5-6 ($1M cap for independent providers, scaled to $4M in 2026 for hospitals; past/future medical care expenses exempt and paid via Patient's Compensation Fund).
+* **H2 Section**: `Courts and Nearby Areas`:
+  * Identifies Bernalillo County, the Second Judicial District Court (state trial court), and the U.S. District Court for the District of New Mexico (federal court).
+  * Lists regional communities served: Rio Rancho, Corrales, Los Lunas, Belen, Bernalillo, South Valley, Santa Fe, Gallup, Grants, Socorro.
+* **FAQ Section & Schema**: 4 local FAQs with valid JSON-LD `FAQPage` schema.
+* **Sources Cited**:
+  * N.M. Stat. Ann. § 41-5-13, § 41-5-14, § 41-5-6: https://nmonesource.com/nmos/nmsa/en/item/4397/index.do
