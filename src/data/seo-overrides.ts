@@ -126,6 +126,46 @@ export const seoOverrides: Record<string, PageOverride> = {
         answer: 'State medical malpractice claims in Albuquerque are heard in the Second Judicial District Court of New Mexico, situated in Bernalillo County. Federal claims are filed in the U.S. District Court for the District of New Mexico.'
       }
     ]
+  },
+
+  // Phase 5: Practice Area Expansion on High-Impression City Pages
+  '/california/riverside/': {
+    extraSections: [
+      {
+        title: 'Wrongful Death Claims From Medical Errors in Riverside',
+        level: 'h2',
+        paragraphs: [
+          'When medical mistakes result in a fatal outcome, surviving family members in Riverside may have grounds to pursue a wrongful death claim alongside a medical malpractice action. Medical malpractice is a specialized form of personal injury law that addresses professional negligence by doctors, surgeons, nurses, and hospital staff. In fatal medical error cases, California law allows surviving spouses, domestic partners, and children to seek compensation for funeral expenses, lost financial support, and the loss of companionship.',
+          'Attorneys representing clients in Riverside County navigate both California\'s Medical Injury Compensation Reform Act regulations and California Code of Civil Procedure wrongful death provisions. Because proving causation between a clinical mistake and a patient\'s passing requires specialized evidence, legal teams collaborate with independent medical examiners and forensic specialists. Many personal injury and malpractice trial lawyers in Riverside routinely handle wrongful death lawsuits arising from fatal surgical trauma, untreated emergency room conditions, and severe medication errors.'
+        ]
+      }
+    ]
+  },
+
+  '/louisiana/lake-charles/': {
+    extraSections: [
+      {
+        title: 'Personal Injury and Medical Malpractice Lawyers in Lake Charles',
+        level: 'h2',
+        paragraphs: [
+          'Medical malpractice is a specialized branch of personal injury law that focuses on injuries caused by substandard medical treatment rather than vehicular collisions or property hazards. In Lake Charles, most law firms handling medical negligence claims also maintain active personal injury practices. This broader civil litigation experience provides trial lawyers with extensive familiarity evaluating severe physical trauma, negotiating with corporate liability insurers, and presenting complex liability arguments before Calcasieu Parish courts.',
+          'Under Louisiana law, medical negligence claims follow distinct procedural requirements compared to standard personal injury lawsuits. Malpractice actions against qualified healthcare providers must first proceed through a medical review panel before entering the state district court system. Listed Lake Charles attorneys possess the procedural knowledge and financial resources necessary to guide your family through panel reviews, collect hospital records, and advocate for maximum financial recovery for your damages.'
+        ]
+      }
+    ]
+  },
+
+  '/florida/orlando/': {
+    extraSections: [
+      {
+        title: 'Personal Injury and Medical Malpractice Lawyers in Orlando',
+        level: 'h2',
+        paragraphs: [
+          'Medical malpractice represents a specialized category within personal injury law that addresses physical, emotional, and financial harm inflicted by healthcare negligence. Many leading trial firms in Orlando handle both personal injury claims and complex medical malpractice lawsuits throughout Orange County and Central Florida. Because establishing clinical fault requires uncovering deviations from accepted medical practices, personal injury attorneys with dedicated medical negligence practices work closely with independent medical experts to prove liability.',
+          'While conventional personal injury lawsuits frequently arise from vehicle collisions or premises liability, medical claims involve extensive pre-suit investigation under Florida Statutes Chapter 766. This statutory process includes obtaining verified expert affidavits and completing mandatory settlement discussions before initiating formal litigation in the Ninth Judicial Circuit Court. Choosing an Orlando legal team with seasoned experience in both personal injury and malpractice litigation ensures your case receives comprehensive representation.'
+        ]
+      }
+    ]
   }
 };
 

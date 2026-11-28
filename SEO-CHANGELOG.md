@@ -153,3 +153,32 @@ This log tracks all SEO updates made to https://medicalmalpracticelawyernearme.c
 * **FAQ Section & Schema**: 4 local FAQs with valid JSON-LD `FAQPage` schema.
 * **Sources Cited**:
   * N.M. Stat. Ann. § 41-5-13, § 41-5-14, § 41-5-6: https://nmonesource.com/nmos/nmsa/en/item/4397/index.do
+
+---
+
+## Phase 5: Other Practice Areas on City Pages (2026-11-28)
+
+### Target URLs
+* https://medicalmalpracticelawyernearme.com/california/riverside/
+* https://medicalmalpracticelawyernearme.com/louisiana/lake-charles/
+* https://medicalmalpracticelawyernearme.com/florida/orlando/
+
+### Target Queries
+* **Riverside**: `riverside wrongful death lawyer`, `riverside wrongful death attorney`
+* **Lake Charles**: `lake charles personal injury lawyer`
+* **Orlando**: `orlando personal injury lawyer`, `orlando personal injury attorney`, `orlando personal injury lawyers`
+
+### Metadata Changes
+* *Title & H1*: Unchanged per explicit requirement.
+
+### Content Changes
+* **Riverside, CA (155 words)**:
+  * Added H2: `Wrongful Death Claims From Medical Errors in Riverside`.
+  * Connects medical malpractice to wrongful death claims under California CCP provisions and MICRA rules for fatal medical errors, surgical trauma, and hospital neglect.
+* **Lake Charles, LA (139 words)**:
+  * Added H2: `Personal Injury and Medical Malpractice Lawyers in Lake Charles`.
+  * Explains that medical malpractice is a specialized subset of personal injury, highlighting dual-practice litigation experience in Calcasieu Parish and Louisiana medical review panels.
+* **Orlando, FL (140 words)**:
+  * Added H2: `Personal Injury and Medical Malpractice Lawyers in Orlando`.
+  * Explains the connection between general personal injury and clinical negligence, highlighting Orange County litigation, independent medical expert collaboration, and Florida Chapter 766 pre-suit mandates.
+* **Listing Tags Note**: Scraped listing data does not contain individual practice area arrays (only single `category` field); per requirement, practice area tags were skipped.
