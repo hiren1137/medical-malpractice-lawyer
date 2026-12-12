@@ -3,7 +3,7 @@
   "city_slug": "ewa-beach",
   "state": "Hawaii",
   "state_slug": "hawaii",
-  "total_lawyers": 13,
+  "total_lawyers": 12,
   "scraped_at": "2025-12-06T20:09:39.748700",
   "lawyers": [
     {
@@ -237,46 +237,6 @@
       "place_id": "ChIJFxGfVXNuAHwR3SH7GNsEdl8",
       "found_by_query": "medical malpractice lawyer",
       "scraped_at": "2025-12-06T20:09:03.346934"
-    },
-    {
-      "name": "Marin, Barrett, and Murphy Law Firm Inc.",
-      "category": "Personal injury attorney",
-      "verified": true,
-      "phone": "+1 843-642-2449",
-      "website": "https://www.marinbarrettlaw.com/charlestonpersonalinjury",
-      "address": "3 Broad St Suite 405, Charleston, SC 29401",
-      "city": "Ewa Beach",
-      "city_slug": "ewa-beach",
-      "state": "Hawaii",
-      "state_slug": "hawaii",
-      "zipcode": "29401",
-      "latitude": 32.776674799999995,
-      "longitude": -79.9273919,
-      "logo": "https://lh5.googleusercontent.com/-hUlqZuczZLw/AAAAAAAAAAI/AAAAAAAAAAA/S-GLRT_P8ao/s400-p-k-no-ns-nd/photo.jpg",
-      "photos": [],
-      "photo_count": 2,
-      "rating": 4.8,
-      "reviews_count": 43,
-      "reviews_breakdown": {
-        "1": 1,
-        "2": 0,
-        "3": 1,
-        "4": 2,
-        "5": 39
-      },
-      "hours": {
-        "Monday": "Open 24 hours",
-        "Tuesday": "Open 24 hours",
-        "Wednesday": "Open 24 hours",
-        "Thursday": "Open 24 hours",
-        "Friday": "Open 24 hours",
-        "Saturday": "Open 24 hours",
-        "Sunday": "Open 24 hours"
-      },
-      "description": null,
-      "place_id": "ChIJzbYhp1F7_ogRu7p-WycXvLg",
-      "found_by_query": "medical malpractice lawyer",
-      "scraped_at": "2025-12-06T20:09:03.346945"
     },
     {
       "name": "SRB Hawaii Law",

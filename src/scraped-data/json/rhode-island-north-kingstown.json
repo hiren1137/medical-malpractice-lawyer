@@ -3,7 +3,7 @@
   "city_slug": "north-kingstown",
   "state": "Rhode Island",
   "state_slug": "rhode-island",
-  "total_lawyers": 16,
+  "total_lawyers": 15,
   "scraped_at": "2025-12-07T04:16:56.052835",
   "lawyers": [
     {
@@ -125,46 +125,6 @@
       "place_id": "ChIJf68yIz9M5IkRu_zoiem0_eA",
       "found_by_query": "medical malpractice lawyer",
       "scraped_at": "2025-12-07T04:16:19.920383"
-    },
-    {
-      "name": "Marin and Barrett, Inc.",
-      "category": "Personal injury attorney",
-      "verified": true,
-      "phone": "+1 401-298-9116",
-      "website": "https://www.marinbarrettlaw.com/personal-injury",
-      "address": "6 Wanton Shippee Rd Suite 101, East Greenwich, RI 02818",
-      "city": "North Kingstown",
-      "city_slug": "north-kingstown",
-      "state": "Rhode Island",
-      "state_slug": "rhode-island",
-      "zipcode": "02818",
-      "latitude": 41.650513499999995,
-      "longitude": -71.4608437,
-      "logo": "https://lh6.googleusercontent.com/-Hz83U-4mrg8/AAAAAAAAAAI/AAAAAAAAAAA/vg_n7eH1qnM/s400-p-k-no-ns-nd/photo.jpg",
-      "photos": [],
-      "photo_count": 21,
-      "rating": 5,
-      "reviews_count": 6,
-      "reviews_breakdown": {
-        "1": 0,
-        "2": 0,
-        "3": 0,
-        "4": 0,
-        "5": 6
-      },
-      "hours": {
-        "Monday": "Open 24 hours",
-        "Tuesday": "Open 24 hours",
-        "Wednesday": "Open 24 hours",
-        "Thursday": "Open 24 hours",
-        "Friday": "Open 24 hours",
-        "Saturday": "Open 24 hours",
-        "Sunday": "Open 24 hours"
-      },
-      "description": null,
-      "place_id": "ChIJHWLJWMpN5IkRHNAcf1v0pRs",
-      "found_by_query": "medical malpractice lawyer",
-      "scraped_at": "2025-12-07T04:16:19.920396"
     },
     {
       "name": "Rob Levine Law–Personal Injury Lawyers",
